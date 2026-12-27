@@ -16,7 +16,7 @@ An offline Android points-and-rewards app for children, with parent approval, a 
 | Accounts | No sign-in or app-hosted cloud account |
 | Download | Tested development APK, debug-signed |
 
-Release downloads follow repository visibility: while this repository is private, access is required. Making the repository public also makes its published release downloads public.
+The APK and its checksum are attached to the GitHub release. No build tools are needed to install the download.
 
 ## What it does
 
@@ -109,6 +109,8 @@ The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. A locally b
 ### Verification
 
 The verified 1.3.2 baseline passes **52 JVM tests and 11 Android instrumentation tests**, with zero Android lint errors. Tests cover task approval, rewards, savings, language switching, persistence and sync retries.
+
+The [final publication QC report](docs/publication-qc-1.3.2.md) records the fresh build, tests of the exact downloadable APK and repository review.
 
 To run the complete Android checks from Windows, start a QA emulator and replace the serial below with its ADB serial:
 
