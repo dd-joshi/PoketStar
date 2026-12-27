@@ -1,0 +1,22 @@
+{
+  "version": "1.3.1",
+  "versionCode": 6,
+  "package": "com.lab.gharboard",
+  "scope": "Wi-Fi only; restored 1.3 interface",
+  "apk": "D:\\Lab\\TV app\\dist\\StarPocket-1.3.1.apk",
+  "apk_sha256": "3e0739f280154fb492d17e26d971abe21146b092ba5eb77ec86b29d924cd925c",
+  "jvm_tests": 52,
+  "jvm_failures": 0,
+  "android_tests": 10,
+  "android_result": "OK (10 tests)",
+  "ui_resource_files_unchanged": 29,
+  "compiled_resources_identical_to_1_3": true,
+  "source_backup": "D:\\Lab\\StarPocket-source-backups\\StarPocket-1.3.1-wifi-only-source-20261227-184021.zip",
+  "source_files": 71,
+  "source_backup_verified": true,
+  "phone_installation": "Deferred at user request",
+  "caches_preserved": true,
+  "protocol": 3,
+  "transport": "Unencrypted LAN HTTP",
+  "physical_two_phone_wifi_test": "Deferred with phone installation"
+}

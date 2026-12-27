@@ -1,0 +1,45 @@
+{
+  "version": "1.3.2",
+  "version_code": 7,
+  "package": "com.lab.gharboard",
+  "scope": "English/Gujarati switch and professional interface wording on 1.3.1 Wi-Fi baseline",
+  "apk": "dist/StarPocket-1.3.2.apk",
+  "apk_bytes": 10594191,
+  "apk_sha256": "cf3073684e9b080b1d6985e08d549ae07e68a5bd9ef1c170fd99793a41948911",
+  "build": "passed",
+  "jvm_tests": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0
+  },
+  "android_tests": {
+    "passed": 11,
+    "failed": 0,
+    "target": "QA emulator-5556"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 19,
+    "hints": 6
+  },
+  "strings_per_locale": 208,
+  "matched_resource_keys_and_placeholders": true,
+  "existing_ui_files_geometry_checked": 22,
+  "core_sync_theme_starter_and_artwork_files_identical": 18,
+  "ui_ux_redesign": false,
+  "stored_task_reward_names_and_points_preserved": true,
+  "source_backup": "D:\\Lab\\StarPocket-source-backups\\StarPocket-1.3.2-language-source-20261227-193925.zip",
+  "source_backup_sha256": "bddf31a37999c3f6ca60aca464bcff85f9939fc8eadb3a077a8434014b29d072",
+  "source_backup_files": 77,
+  "source_backup_manifest_verified": true,
+  "original_1_3_and_1_3_1_apks_preserved": true,
+  "installation": "deferred at user request",
+  "physical_two_phone_test": "deferred",
+  "caches_preserved": true,
+  "household_data_untouched": true,
+  "screenshots": 28,
+  "aapt_package_verified": true,
+  "signature_verified": true,
+  "same_signing_certificate_as_1_3": true,
+  "signing_certificate_sha256": "ddb8b1e32adadbb8f191d8abba870be02414acd78ef2c7bd54e6f8bd7a75d235"
+}

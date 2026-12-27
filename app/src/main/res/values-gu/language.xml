@@ -1,0 +1,13 @@
+<resources>
+    <string name="interface_language">ભાષા</string>
+    <string name="language_english">English</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_switch_to">ઇન્ટરફેસની ભાષા %1$s કરો</string>
+    <string name="connection_version">જોડાણ માટે બંને ઉપકરણમાં StarPocket અપડેટ કરો.</string>
+    <string name="connection_storage">ફેરફારો સાચવી શકાયા નથી. ઉપલબ્ધ સ્ટોરેજ તપાસીને ફરી પ્રયાસ કરો.</string>
+    <string name="connection_rate_limit">કોડના ઘણા પ્રયાસ થયા છે. એક મિનિટ પછી ફરી પ્રયાસ કરો.</string>
+    <string name="connection_lan_only">સ્થાનિક IP સરનામું દાખલ કરો અને બંને ઉપકરણ સમાન Wi-Fi પર જોડો.</string>
+    <string name="connection_review">કેટલાક ફેરફારો લાગુ થયા નથી. હાલના ડેટાનો સમન્વય થયો છે; ફરી પ્રયાસ કરતાં પહેલાં તપાસો.</string>
+    <string name="listener_channel">ઉપકરણ સમન્વય</string>
+    <string name="listener_body">સ્થાનિક Wi-Fi પર વાલીના ઉપકરણ સાથે સમન્વય માટે તૈયાર.</string>
+</resources>

@@ -1,0 +1,40 @@
+# Local Gradle/Kotlin state and generated build files
+/.gradle/
+/.kotlin/
+/build/
+/app/build/
+/.qc-avd/
+/local.properties
+
+# Machine-local IDE settings
+/.idea/
+*.iml
+
+# Generated logs and install packages
+/*-build.log
+/build-log.txt
+/dist/*.apk
+
+# Device data, signing credentials and local environment files
+**/family_state.json
+**/parent_mirror.json
+**/shared_prefs/
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Historical local QC captures and device-specific installation records
+/docs/validation/
+/docs/review-1.4/
+/docs/releases/
+/docs/qc/
+/docs/ui-polish/
+/docs/task-feedback/
+/docs/rollback-1.3/checks.json
+**/*-data-before.txt
+**/*-data-after.txt
+**/*-phone.png
+**/*-installed.png

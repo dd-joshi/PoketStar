@@ -1,0 +1,13 @@
+<resources>
+    <string name="interface_language">Language</string>
+    <string name="language_english">English</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_switch_to">Switch interface to %1$s</string>
+    <string name="connection_version">Update StarPocket on both devices to connect.</string>
+    <string name="connection_storage">Changes could not be saved. Check available storage and try again.</string>
+    <string name="connection_rate_limit">Too many code attempts. Try again in one minute.</string>
+    <string name="connection_lan_only">Enter a local IP address and connect both devices to the same Wi-Fi.</string>
+    <string name="connection_review">Some edits could not be applied. Sync completed with the current data; review before trying again.</string>
+    <string name="listener_channel">Device sync</string>
+    <string name="listener_body">Ready to sync with the parent device on local Wi-Fi.</string>
+</resources>
