@@ -37,6 +37,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import com.lab.gharboard.GharBoardApp
 import com.lab.gharboard.core.Engine
+import com.lab.gharboard.core.Action
 import com.lab.gharboard.core.FamilyState
 import com.lab.gharboard.core.ItemState
 import com.lab.gharboard.core.ItemStatus
@@ -50,7 +51,7 @@ import com.lab.gharboard.ui.GSoft
 import com.lab.gharboard.ui.SectionTitle
 
 @Composable
-fun KidTodayTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String) {
+fun KidTodayTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String, dispatch: (Action) -> Unit = { app.kidsRepo.apply(it) }) {
     val rec = state.days[today]
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
         if (rec?.paused == true) {
@@ -68,14 +69,14 @@ fun KidTodayTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String) 
         for (t in tasks) {
             val item = rec?.items?.get(t.id) ?: ItemState()
             KidTaskRow(t.emoji, t.title, item, t.stars) {
-                app.kidsRepo.update { Engine.toggleTask(it, today, t.id, Engine.now()) }
+                dispatch(Engine.newAction("SET_CHILD_ITEM").copy(date = today, kidId = kid.id, itemId = t.id, flag = item.status == ItemStatus.PENDING))
             }
         }
         val m = rec?.mission?.get(kid.id)
         if (m != null) {
             SectionTitle(ui(R.string.ui_special_task_065))
             if (!m.revealed) {
-                Card(modifier = Modifier.fillMaxWidth().clickable { app.kidsRepo.update { Engine.revealMission(it, today, kid.id) } }) {
+                Card(modifier = Modifier.fillMaxWidth().clickable { dispatch(Engine.newAction("REVEAL_MISSION").copy(date = today, kidId = kid.id)) }) {
                     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("🎁", fontSize = 38.sp)
                         Text(ui(R.string.ui_view_task_066), style = MaterialTheme.typography.titleLarge, color = GCoral)
@@ -84,7 +85,7 @@ fun KidTodayTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String) 
                 }
             } else {
                 KidTaskRow(m.emoji, m.title, m.item, m.stars) {
-                    app.kidsRepo.update { Engine.toggleMission(it, today, kid.id, Engine.now()) }
+                    dispatch(Engine.newAction("SET_CHILD_ITEM").copy(date = today, kidId = kid.id, itemId = "mission", flag = m.item.status == ItemStatus.PENDING))
                 }
             }
         }

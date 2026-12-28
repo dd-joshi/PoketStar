@@ -3,13 +3,13 @@
     <string name="app_name">StarPocket</string>
     <string name="app_tagline">Earn points. Choose rewards. Grow savings.</string>
     <string name="kids_setup_title">StarPocket · Setup</string>
-    <string name="about_title">StarPocket · 1.3.2</string>
+    <string name="about_title">StarPocket · 1.3.3</string>
     <string name="about_summary">An offline app for points, rewards and savings. Data stays on your devices. No account or cloud is required. Device sync uses your local Wi-Fi network.</string>
     <string name="ui_set_up_this_device_000">"Set up this device"</string>
-    <string name="ui_children_s_device_001">"Children\'s device"</string>
-    <string name="ui_point_chart_rewards_and_savings_002">"Point chart, rewards and savings"</string>
-    <string name="ui_parent_device_003">"Parent device"</string>
-    <string name="ui_review_activity_manage_rewards_and_syn_004">"Review activity, manage rewards and sync"</string>
+    <string name="ui_children_s_device_001">"Set up profiles"</string>
+    <string name="ui_point_chart_rewards_and_savings_002">"Create profiles, tasks and rewards on this phone"</string>
+    <string name="ui_parent_device_003">"Connect to existing profiles"</string>
+    <string name="ui_review_activity_manage_rewards_and_syn_004">"Use the same profiles and parent controls from another phone"</string>
     <string name="ui_back_005">"‹ Back"</string>
     <string name="ui_pending_006">"Pending"</string>
     <string name="ui_awaiting_review_007">"Awaiting review"</string>
@@ -164,7 +164,7 @@
     <string name="ui_disabled_155">"Disabled"</string>
     <string name="ui_profiles_156">"Profiles"</string>
     <string name="ui_about_157">"About"</string>
-    <string name="ui_starpocket_1_4_offline_158">"StarPocket 1.3.2 · offline"</string>
+    <string name="ui_starpocket_1_4_offline_158">"StarPocket 1.3.3 · offline"</string>
     <string name="ui_interest_is_credited_after_each_comple_159">"Interest is credited after each completed Sunday."</string>
     <string name="ui_savings_160">": savings "</string>
     <string name="ui_next_interest_161">"⭐ · next interest +"</string>

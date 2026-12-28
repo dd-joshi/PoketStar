@@ -3,7 +3,7 @@ package com.lab.gharboard.sync
 import com.lab.gharboard.core.Action
 import com.lab.gharboard.core.FamilyState
 
-const val SYNC_PROTOCOL = 3
+const val SYNC_PROTOCOL = 4
 const val SYNC_SCHEMA = 1
 const val MAX_REQUEST_BYTES = 1024 * 1024
 const val MAX_RESPONSE_BYTES = 32 * 1024 * 1024

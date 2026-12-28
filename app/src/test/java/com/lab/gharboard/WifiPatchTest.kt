@@ -118,7 +118,7 @@ class WifiPatchTest {
             }
             val old = raw(port, "POST /sync HTTP/1.1\r\nContent-Length: 2\r\n\r\n{}")
             assertTrue(old.contains("VERSION"))
-            for (version in listOf("3.5", "\"3\"", "2", "null")) {
+            for (version in listOf("$SYNC_PROTOCOL.5", "\"$SYNC_PROTOCOL\"", (SYNC_PROTOCOL - 1).toString(), "null")) {
                 val body = "{\"protocolVersion\":$version,\"schemaVersion\":1}"
                 assertTrue(raw(port, "POST /sync HTTP/1.1\r\nContent-Length: ${body.length}\r\n\r\n$body").contains("VERSION"))
             }

@@ -83,12 +83,13 @@ object Engine {
         }
     }
 
-    fun requestPerk(state: FamilyState, kidId: String, perkId: String, dateKey: String, nowMs: Long): FamilyState {
+    fun requestPerk(state: FamilyState, kidId: String, perkId: String, dateKey: String, nowMs: Long, redemptionId: String = newId("red")): FamilyState {
         val perk = state.perks.find { it.id == perkId && it.active && it.costStars > 0 } ?: return state
         if (state.kids.none { it.id == kidId }) return state
+        if (state.redemptions.any { it.id == redemptionId }) return state
         if (state.redemptions.any { it.kidId == kidId && it.perkId == perkId && !it.delivered }) return state
         if (available(state, kidId) < perk.costStars) return state
-        val r = Redemption(id = newId("red"), perkId = perk.id, perkTitle = perk.title, perkEmoji = perk.emoji,
+        val r = Redemption(id = redemptionId, perkId = perk.id, perkTitle = perk.title, perkEmoji = perk.emoji,
             kidId = kidId, date = dateKey, costStars = perk.costStars, delivered = false, createdAt = nowMs)
         return state.copy(redemptions = state.redemptions + r)
     }
@@ -197,10 +198,28 @@ object Engine {
     fun weeklyInterest(balance: Int, rate: Int): Int =
         (balance.coerceAtLeast(0).toLong() * rate.coerceIn(0, 20) / 100).toInt()
 
+    private fun setChildItem(state: FamilyState, a: Action): FamilyState {
+        if (state.kids.none { it.id == a.kidId }) return state
+        val rec = state.days[a.date]
+        val current = if (a.itemId == "mission") {
+            val mission = rec?.mission?.get(a.kidId) ?: return state
+            if (!mission.revealed) return state
+            mission.item
+        } else {
+            val task = state.tasks.find { it.id == a.itemId && it.kidId == a.kidId } ?: return state
+            if (!task.active || !isScheduled(task, a.date) || !createdOnOrBefore(task.createdAt, a.date)) return state
+            rec?.items?.get(a.itemId) ?: ItemState()
+        }
+        if (rec?.paused == true || current.status == ItemStatus.APPROVED || (current.status == ItemStatus.REPORTED) == a.flag) return state
+        val ready = ensureDay(state, a.date)
+        return if (a.itemId == "mission") toggleMission(ready, a.date, a.kidId, now(), a.date)
+               else toggleTask(ready, a.date, a.itemId, now(), a.date)
+    }
+
     fun apply(state: FamilyState, a: Action, todayKey: String = Dates.today()): FamilyState {
         if (a.actionId.isNotEmpty() && state.recentActionIds.contains(a.actionId)) return state
-        val dailyEdit = a.type in setOf("APPROVE_ITEM", "REVERT_ITEM", "GIVE_BONUS", "SET_MYSTERY", "CLEAR_MYSTERY", "PAUSE_DAY", "UNPAUSE_DAY", "GRADUATE_TASK")
-        val dated = a.copy(date = if (a.type == "APPROVE_REDEMPTION") todayKey else a.date.ifEmpty { todayKey })
+        val dailyEdit = a.type in setOf("APPROVE_ITEM", "REVERT_ITEM", "GIVE_BONUS", "SET_MYSTERY", "CLEAR_MYSTERY", "PAUSE_DAY", "UNPAUSE_DAY", "GRADUATE_TASK", "SET_CHILD_ITEM", "REVEAL_MISSION")
+        val dated = a.copy(date = if (a.type in setOf("APPROVE_REDEMPTION", "REQUEST_PERK")) todayKey else a.date.ifEmpty { todayKey })
         val next = if (dailyEdit && dated.date != todayKey) state else applyInner(state, dated)
         // Keep acknowledgements across a lost response, including batches >100.
         val ids = if (a.actionId.isEmpty()) next.recentActionIds else next.recentActionIds + a.actionId
@@ -208,6 +227,9 @@ object Engine {
     }
 
     private fun applyInner(state: FamilyState, a: Action): FamilyState = when (a.type) {
+        "SET_CHILD_ITEM" -> setChildItem(state, a)
+        "REVEAL_MISSION" -> revealMission(state, a.date, a.kidId, a.date)
+        "REQUEST_PERK" -> requestPerk(state, a.kidId, a.itemId, a.date, now(), "red-" + a.actionId)
         "APPROVE_ITEM" -> approveItem(state, a.date, a.kidId, a.itemId, a.number.coerceIn(0, 99), now())
         "REVERT_ITEM" -> revertItem(state, a.date, a.itemId, a.kidId)
         "GIVE_BONUS" -> if (state.kids.none { it.id == a.kidId }) state else addLedger(state, a.kidId, a.date, now(), a.number.coerceIn(1, 9999), a.text.ifEmpty { "Caught being good ⭐" }, LedgerKind.BONUS)

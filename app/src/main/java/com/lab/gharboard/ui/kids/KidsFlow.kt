@@ -28,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,6 +37,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import com.lab.gharboard.R
 import com.lab.gharboard.GharBoardApp
 import com.lab.gharboard.core.Dates
+import com.lab.gharboard.core.Action
 import com.lab.gharboard.core.Engine
 import com.lab.gharboard.core.FamilyState
 import com.lab.gharboard.core.Kid
@@ -58,21 +64,35 @@ import com.lab.gharboard.ui.kidColor
 import com.lab.gharboard.ui.parent.ParentCorner
 
 @Composable
-fun KidsFlow(app: GharBoardApp) {
-    val state by app.kidsRepo.state.collectAsState()
+fun KidsFlow(
+    app: GharBoardApp,
+    stateOverride: FamilyState? = null,
+    dispatch: (Action) -> Unit = { app.kidsRepo.apply(it) },
+    parentScreen: (@Composable (onExit: () -> Unit) -> Unit)? = null,
+) {
+    val localState by app.kidsRepo.state.collectAsState()
+    val state = stateOverride ?: localState
     var screen by remember { mutableStateOf("picker") }
+    val lifecycle = LocalView.current.findViewTreeLifecycleOwner()?.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP && screen in setOf("parent", "pin")) screen = "picker"
+        }
+        lifecycle?.addObserver(observer)
+        onDispose { lifecycle?.removeObserver(observer) }
+    }
     BackHandler(enabled = screen != "picker") { screen = "picker" }
     if (state.kids.isEmpty()) {
         KidsSetupWizard(app)
         return
     }
     when {
-        screen == "pin" -> PinGate(app, onSuccess = { screen = "parent" }, onCancel = { screen = "picker" })
-        screen == "parent" -> ParentCorner(app, onExit = { screen = "picker" })
+        screen == "pin" -> PinGate(app, settings = state.settings, onSuccess = { screen = "parent" }, onCancel = { screen = "picker" })
+        screen == "parent" -> if (parentScreen != null) parentScreen { screen = "picker" } else ParentCorner(app, onExit = { screen = "picker" })
         screen.startsWith("home:") -> {
             val kid = state.kids.find { it.id == screen.removePrefix("home:") }
             if (kid == null) KidPicker(state, onKid = { screen = "home:" + it }, onParent = { screen = "pin" })
-            else KidHome(app, kid, onExit = { screen = "picker" })
+            else KidHome(app, kid, stateOverride = stateOverride, dispatch = dispatch, onExit = { screen = "picker" })
         }
         else -> KidPicker(state, onKid = { screen = "home:" + it }, onParent = { screen = "pin" })
     }
@@ -105,10 +125,11 @@ fun KidPicker(state: FamilyState, onKid: (String) -> Unit, onParent: () -> Unit)
 }
 
 @Composable
-fun KidHome(app: GharBoardApp, kid: Kid, onExit: () -> Unit) {
-    val state by app.kidsRepo.state.collectAsState()
+fun KidHome(app: GharBoardApp, kid: Kid, stateOverride: FamilyState? = null, dispatch: (Action) -> Unit = { app.kidsRepo.apply(it) }, onExit: () -> Unit) {
+    val localState by app.kidsRepo.state.collectAsState()
+    val state = stateOverride ?: localState
     val today = rememberToday()
-    LaunchedEffect(today) { app.kidsRepo.update { Engine.ensureDay(it, today) } }
+    LaunchedEffect(today) { if (stateOverride == null) app.kidsRepo.update { Engine.ensureDay(it, today) } }
     var tab by remember { mutableStateOf(0) }
     Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), bottomBar = {
         KidBottomBar(tab) { tab = it }
@@ -122,9 +143,9 @@ fun KidHome(app: GharBoardApp, kid: Kid, onExit: () -> Unit) {
             }
             Box(Modifier.weight(1f)) {
                 when (tab) {
-                    0 -> KidTodayTab(app, state, kid, today)
+                    0 -> KidTodayTab(app, state, kid, today, dispatch)
                     1 -> KidChartTab(app, state, kid)
-                    2 -> KidShopTab(app, state, kid, today)
+                    2 -> KidShopTab(app, state, kid, today, dispatch)
                     else -> KidSavingsTab(state, kid, today)
                 }
             }

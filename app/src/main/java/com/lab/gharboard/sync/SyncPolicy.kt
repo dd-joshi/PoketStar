@@ -3,18 +3,18 @@ package com.lab.gharboard.sync
 import com.lab.gharboard.core.*
 import java.net.InetAddress
 
-/** Sync preconditions only. The 1.3 points and task rules remain in Engine. */
+/** Sync preconditions. Points and task rules remain in Engine. */
 object SyncPolicy {
     private val types = setOf("APPROVE_ITEM", "REVERT_ITEM", "GIVE_BONUS", "APPROVE_REDEMPTION", "CANCEL_REDEMPTION",
         "UPSERT_TASK", "ARCHIVE_TASK", "SET_TASK_DAY", "GRADUATE_TASK", "UPSERT_PERK", "SET_PERK_ACTIVE",
-        "SET_MYSTERY", "CLEAR_MYSTERY", "PAUSE_DAY", "UNPAUSE_DAY", "SET_SETTINGS", "UPSERT_KID")
-    private val datedTypes = setOf("APPROVE_ITEM", "REVERT_ITEM", "GIVE_BONUS", "SET_MYSTERY", "CLEAR_MYSTERY", "PAUSE_DAY", "UNPAUSE_DAY", "GRADUATE_TASK")
+        "SET_MYSTERY", "CLEAR_MYSTERY", "PAUSE_DAY", "UNPAUSE_DAY", "SET_SETTINGS", "UPSERT_KID", "SET_CHILD_ITEM", "REVEAL_MISSION", "REQUEST_PERK")
+    private val datedTypes = setOf("APPROVE_ITEM", "REVERT_ITEM", "GIVE_BONUS", "SET_MYSTERY", "CLEAR_MYSTERY", "PAUSE_DAY", "UNPAUSE_DAY", "GRADUATE_TASK", "SET_CHILD_ITEM", "REVEAL_MISSION")
 
     fun key(a: Action): String? = when (a.type) {
         "UPSERT_TASK" -> a.task?.id?.takeIf { it.isNotBlank() }?.let { "task:$it" }
         "ARCHIVE_TASK", "SET_TASK_DAY", "GRADUATE_TASK" -> "task:${a.itemId}"
         "UPSERT_PERK" -> a.perk?.id?.takeIf { it.isNotBlank() }?.let { "perk:$it" }
-        "SET_PERK_ACTIVE" -> "perk:${a.itemId}"
+        "SET_PERK_ACTIVE", "REQUEST_PERK" -> "perk:${a.itemId}"
         "UPSERT_KID" -> a.kid?.id?.takeIf { it.isNotBlank() }?.let { "kid:$it" }
         "SET_SETTINGS" -> "settings"
         else -> null

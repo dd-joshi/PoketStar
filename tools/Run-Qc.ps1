@@ -22,10 +22,10 @@ try {
     }
     $outputDirectory = Join-Path $projectRoot 'docs/qc/after'
     New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
-    $result = & $Adb -s $Serial shell am instrument -w -r -e screenshots $ScreenshotSet -e class com.lab.gharboard.FlowQcTest,com.lab.gharboard.RepositoryQcTest,com.lab.gharboard.WifiPatchQcTest,com.lab.gharboard.MainActivityQcTest,com.lab.gharboard.LanguageQcTest com.lab.gharboard.test/androidx.test.runner.AndroidJUnitRunner
+    $result = & $Adb -s $Serial shell am instrument -w -r -e screenshots $ScreenshotSet -e class com.lab.gharboard.FlowQcTest,com.lab.gharboard.RepositoryQcTest,com.lab.gharboard.WifiPatchQcTest,com.lab.gharboard.MainActivityQcTest,com.lab.gharboard.LanguageQcTest,com.lab.gharboard.SharedPhoneQcTest com.lab.gharboard.test/androidx.test.runner.AndroidJUnitRunner
     $result | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $outputDirectory 'instrumentation.log')
     $result | Write-Output
-    if (($result -join "`n") -notmatch 'OK \(11 tests\)') { throw 'Device QC failed; see instrumentation.log.' }
+    if (($result -join "`n") -notmatch 'OK \(13 tests\)') { throw 'Device QC failed; see instrumentation.log.' }
     & $Adb -s $Serial pull "/sdcard/Android/data/com.lab.gharboard/files/$ScreenshotSet" $outputDirectory
     if ($LASTEXITCODE -ne 0) { throw 'Could not retrieve screenshots.' }
 } finally {

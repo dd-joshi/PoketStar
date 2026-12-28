@@ -61,7 +61,10 @@ class GharBoardApp : Application() {
                 runCatching { SyncClient.sync(m.host, m.port, m.token, prefs.deviceId, deviceName, batch) }.getOrNull()
             }
             val current = parentRepo.mirror.value
-            if (current.token != m.token || current.host != m.host || current.port != m.port) return@withLock
+            if (current.token != m.token || current.host != m.host || current.port != m.port) {
+                onResult("not_paired")
+                return@withLock
+            }
             when {
                 r == null || r.error == "UNREACHABLE" -> { onResult("unreachable"); return@withLock }
                 !r.ok && r.error == "PAIR" -> { parentRepo.forgetPairing(); onResult("needs_pair"); return@withLock }

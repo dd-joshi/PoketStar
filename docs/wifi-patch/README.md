@@ -1,6 +1,6 @@
 # StarPocket 1.3.1: Wi-Fi-only patch
 
-This report describes the preserved 1.3.1 artifact. The active source is now [1.3.2](../language-patch/README.md), which adds English/Gujarati switching and reviewed wording while retaining this Wi-Fi implementation and the original 1.3 sizing. The byte-identical UI/resource checks below apply to the 1.3.1 artifact.
+This report describes the preserved 1.3.1 artifact. The active source is now [1.3.3](../shared-phones-1.3.3.md), with shared screens, PIN-protected parent access on both phones and protocol 4 for linked-phone child actions. Both phones must run 1.3.3. The byte-identical UI/resource checks below apply to the 1.3.1 artifact.
 
 Version code 6, based on the restored 1.3 source. All 29 UI and resource files match the pre-patch integrity manifest, and the compiled Android resource table is identical to the original 1.3 APK. Screens, text, task sizing, button styling and navigation remain the 1.3 versions. Android package version metadata identifies this patch as 1.3.1; the unchanged in-app About text still identifies the 1.3 series.
 

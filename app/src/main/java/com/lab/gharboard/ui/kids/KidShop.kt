@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lab.gharboard.GharBoardApp
 import com.lab.gharboard.core.Engine
+import com.lab.gharboard.core.Action
 import com.lab.gharboard.core.FamilyState
 import com.lab.gharboard.core.Kid
 import com.lab.gharboard.ui.EmojiBadge
@@ -39,7 +40,7 @@ import com.lab.gharboard.ui.SectionTitle
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun KidShopTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String) {
+fun KidShopTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String, dispatch: (Action) -> Unit = { app.kidsRepo.apply(it) }) {
     val avail = Engine.available(state, kid.id)
     val holds = Engine.holds(state, kid.id)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
@@ -69,7 +70,7 @@ fun KidShopTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String) {
                         }
                     }
                     if (pendingSame) Text(ui(R.string.ui_awaiting_approval_044), color = GWaiting, style = MaterialTheme.typography.labelLarge)
-                    else Button(onClick = { app.kidsRepo.update { Engine.requestPerk(it, kid.id, p.id, today, Engine.now()) } }, enabled = eligible) { Text(ui(R.string.ui_request_045)) }
+                    else Button(onClick = { dispatch(Engine.newAction("REQUEST_PERK").copy(date = today, kidId = kid.id, itemId = p.id)) }, enabled = eligible) { Text(ui(R.string.ui_request_045)) }
                 }
             }
         }
@@ -83,7 +84,7 @@ fun KidShopTab(app: GharBoardApp, state: FamilyState, kid: Kid, today: String) {
                         if (r.delivered) Text(ui(R.string.ui_approved_047), color = GSuccess, style = MaterialTheme.typography.labelLarge)
                         else {
                             Text(ui(R.string.ui_awaiting_approval_044), color = GWaiting, style = MaterialTheme.typography.labelLarge)
-                            TextButton(onClick = { app.kidsRepo.update { Engine.cancelRedemption(it, r.id) } }) { Text(ui(R.string.ui_cancel_048)) }
+                            TextButton(onClick = { dispatch(Engine.newAction("CANCEL_REDEMPTION").copy(kidId = kid.id, itemId = r.id)) }) { Text(ui(R.string.ui_cancel_048)) }
                         }
                     }
                 }

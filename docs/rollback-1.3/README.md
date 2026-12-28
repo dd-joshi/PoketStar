@@ -1,6 +1,6 @@
 # Source and phone rollback to StarPocket 1.3
 
-This report records the restored 1.3 baseline. The user subsequently requested a [Wi-Fi patch](../wifi-patch/README.md), followed by [English/Gujarati switching and reviewed wording](../language-patch/README.md). The active source is now 1.3.2, retaining the original 1.3 sizing and theme. The restoration details below describe the historical 1.3 baseline.
+This report records the restored 1.3 baseline. Later patches add [Wi-Fi safeguards](../wifi-patch/README.md), [language switching](../language-patch/README.md) and [shared screens with parent PIN access on both phones](../shared-phones-1.3.3.md). The active source is now 1.3.3, retaining the original sizing and theme. The restoration details below describe the historical 1.3 baseline.
 
 At this restoration checkpoint, the repository source was restored to **1.3, version code 4**. This was a source rollback as well as an APK rollback: the build produced the earlier interface, without the 1.4 language switch, larger button wrappers, expanded sync cards or approval-correction screens.
 

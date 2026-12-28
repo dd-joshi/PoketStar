@@ -60,7 +60,7 @@ fun NumberPad(onDigit: (Char) -> Unit, onBackspace: () -> Unit, enabled: Boolean
 }
 
 @Composable
-fun PinGate(app: GharBoardApp, title: String = ui(R.string.ui_parent_access_016), onSuccess: () -> Unit, onCancel: () -> Unit) {
+fun PinGate(app: GharBoardApp, title: String = ui(R.string.ui_parent_access_016), settings: com.lab.gharboard.core.Settings = app.kidsRepo.state.value.settings, onSuccess: () -> Unit, onCancel: () -> Unit) {
     var entry by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
     var fails by remember { mutableStateOf(0) }
@@ -92,7 +92,7 @@ fun PinGate(app: GharBoardApp, title: String = ui(R.string.ui_parent_access_016)
             if (!locked && entry.length < 4) {
                 entry += c
                 if (entry.length == 4) {
-                    val s = app.kidsRepo.state.value.settings
+                    val s = settings
                     if (Pins.matches(entry, s.pinHash, s.pinSalt)) onSuccess()
                     else {
                         fails += 1
